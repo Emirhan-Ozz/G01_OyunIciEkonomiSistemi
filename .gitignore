@@ -1,0 +1,9 @@
+yerel_test_verisi.sql
+SUNUM_ACIKLAMALARI.md
+DEVIR_NOTU.md
+GOREV_DAGILIMI.md
+*.pdf
+*.docx
+.vscode/
+.DS_Store
+Thumbs.db
