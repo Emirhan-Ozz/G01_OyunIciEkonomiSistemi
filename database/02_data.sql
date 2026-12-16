@@ -1,7 +1,6 @@
 SET NAMES utf8mb4;
 USE oyun_ekonomi;
 
--- siniflar
 INSERT INTO siniflar (sinif_id, sinif_adi) VALUES
 (1, 'Savaşçı'),
 (2, 'Büyücü'),
@@ -14,7 +13,6 @@ INSERT INTO siniflar (sinif_id, sinif_adi) VALUES
 (9, 'Barbar'),
 (10, 'Ozan');
 
--- loncalar
 INSERT INTO loncalar (lonca_id, lonca_adi, min_seviye, kurulus_tarihi) VALUES
 (1, 'Demir Yumruk', 20, '2026-01-10 18:00:00'),
 (2, 'Kızıl Kartallar', 10, '2026-02-03 20:30:00'),
@@ -27,7 +25,6 @@ INSERT INTO loncalar (lonca_id, lonca_adi, min_seviye, kurulus_tarihi) VALUES
 (9, 'Taş Kalesi', 25, '2026-08-27 18:40:00'),
 (10, 'Rüzgar Atlıları', 8, '2026-09-30 20:05:00');
 
--- kategoriler
 INSERT INTO kategoriler (kategori_id, kategori_adi) VALUES
 (1, 'Silah'),
 (2, 'Zırh'),
@@ -40,7 +37,6 @@ INSERT INTO kategoriler (kategori_id, kategori_adi) VALUES
 (9, 'Binek'),
 (10, 'Evcil Hayvan');
 
--- oyuncular (bakiye = son bakiye_log kaydindaki yeni_bakiye)
 INSERT INTO oyuncular (oyuncu_id, kullanici_adi, eposta, sinif_id, lonca_id, seviye, bakiye, durum, kayit_tarihi) VALUES
 (1, 'karakurt', 'karakurt@ornek.com', 1, 1, 35, 750.00, 'aktif', '2026-01-12 10:20:00'),
 (2, 'aysel_buyu', 'aysel@ornek.com', 2, 1, 28, 1169.00, 'aktif', '2026-01-25 14:05:00'),
@@ -53,7 +49,6 @@ INSERT INTO oyuncular (oyuncu_id, kullanici_adi, eposta, sinif_id, lonca_id, sev
 (9, 'kemiksesi', 'kemiksesi@ornek.com', 8, NULL, 9, 61.40, 'aktif', '2026-07-03 18:25:00'),
 (10, 'sazci_ozan', 'sazci@ornek.com', 10, NULL, 5, 100.00, 'aktif', '2026-09-11 15:35:00');
 
--- esyalar
 INSERT INTO esyalar (esya_id, esya_adi, kategori_id, nadirlik, taban_fiyat, gerekli_seviye) VALUES
 (1, 'Çelik Kılıç', 1, 'Yaygın', 50.00, 1),
 (2, 'Ejder Pulu Zırh', 2, 'Efsanevi', 900.00, 30),
@@ -66,7 +61,6 @@ INSERT INTO esyalar (esya_id, esya_adi, kategori_id, nadirlik, taban_fiyat, gere
 (9, 'Savaş Atı', 9, 'Destansı', 600.00, 20),
 (10, 'Kurt Yavrusu', 10, 'Nadir', 150.00, 5);
 
--- envanter (aktif ilandaki esyalarin kalan miktari da burada)
 INSERT INTO envanter (oyuncu_id, esya_id, miktar, edinme_tarihi) VALUES
 (1, 2, 1, '2026-10-05 20:10:00'),
 (1, 6, 1, '2026-12-06 20:00:00'),
@@ -79,7 +73,6 @@ INSERT INTO envanter (oyuncu_id, esya_id, miktar, edinme_tarihi) VALUES
 (8, 10, 1, '2026-12-09 22:10:00'),
 (9, 4, 4, '2026-10-12 11:45:00');
 
--- pazar_ilanlari (1-6 satildi, 7-10 aktif)
 INSERT INTO pazar_ilanlari (ilan_id, satici_id, esya_id, miktar, birim_fiyat, durum, ilan_tarihi) VALUES
 (1, 3, 1, 1, 60.00, 'satildi', '2026-11-20 10:15:00'),
 (2, 5, 4, 5, 10.00, 'satildi', '2026-11-22 14:30:00'),
@@ -92,7 +85,6 @@ INSERT INTO pazar_ilanlari (ilan_id, satici_id, esya_id, miktar, birim_fiyat, du
 (9, 4, 10, 1, 180.00, 'aktif', '2026-12-13 13:30:00'),
 (10, 9, 4, 3, 12.00, 'aktif', '2026-12-14 08:50:00');
 
--- islemler (komisyon %18, saticiya %82; 7-10 numarali islemlerin ilani sonradan silindi)
 INSERT INTO islemler (islem_id, ilan_id, alici_id, satici_id, esya_id, miktar, toplam_tutar, komisyon, saticiya_gecen, islem_tarihi) VALUES
 (1, 1, 4, 3, 1, 1, 60.00, 10.80, 49.20, '2026-11-20 12:00:00'),
 (2, 2, 7, 5, 4, 5, 50.00, 9.00, 41.00, '2026-11-23 10:00:00'),
@@ -105,7 +97,6 @@ INSERT INTO islemler (islem_id, ilan_id, alici_id, satici_id, esya_id, miktar, t
 (9, NULL, 8, 7, 10, 1, 150.00, 27.00, 123.00, '2026-12-09 22:10:00'),
 (10, NULL, 9, 3, 7, 10, 50.00, 9.00, 41.00, '2026-12-11 14:05:00');
 
--- bakiye_log (son 5 islemin alici ve satici kayitlari)
 INSERT INTO bakiye_log (log_id, oyuncu_id, eski_bakiye, yeni_bakiye, tarih) VALUES
 (1, 1, 1200.00, 750.00, '2026-12-06 20:00:00'),
 (2, 2, 800.00, 1169.00, '2026-12-06 20:00:00'),
