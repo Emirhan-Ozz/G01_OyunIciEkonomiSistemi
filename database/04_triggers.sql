@@ -37,4 +37,31 @@ BEGIN
     END IF;
 END $$
 
+CREATE TRIGGER trg_bakiye_kontrol
+BEFORE UPDATE ON oyuncular
+FOR EACH ROW
+BEGIN
+    IF NEW.bakiye < 0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Yetersiz bakiye';
+    END IF;
+END $$
+
+CREATE TRIGGER trg_bakiye_log
+AFTER UPDATE ON oyuncular
+FOR EACH ROW
+BEGIN
+    IF NEW.bakiye <> OLD.bakiye THEN
+        INSERT INTO bakiye_log (oyuncu_id, eski_bakiye, yeni_bakiye)
+        VALUES (NEW.oyuncu_id, OLD.bakiye, NEW.bakiye);
+    END IF;
+END $$
+
+CREATE TRIGGER trg_islem_komisyon
+BEFORE INSERT ON islemler
+FOR EACH ROW
+BEGIN
+    SET NEW.komisyon = ROUND(NEW.toplam_tutar * 0.18, 2);
+    SET NEW.saticiya_gecen = NEW.toplam_tutar - NEW.komisyon;
+END $$
+
 DELIMITER ;
