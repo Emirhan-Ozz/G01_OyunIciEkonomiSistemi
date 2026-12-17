@@ -14,16 +14,9 @@ INSERT INTO siniflar (sinif_id, sinif_adi) VALUES
 (10, 'Ozan');
 
 INSERT INTO loncalar (lonca_id, lonca_adi, min_seviye, kurulus_tarihi) VALUES
-(1, 'Demir Yumruk', 20, '2026-01-10 18:00:00'),
-(2, 'Kızıl Kartallar', 10, '2026-02-03 20:30:00'),
-(3, 'Gece Bekçileri', 20, '2026-02-21 22:15:00'),
-(4, 'Orman Muhafızları', 5, '2026-03-15 17:45:00'),
-(5, 'Altın Tüccarlar', 15, '2026-04-02 19:00:00'),
-(6, 'Ejder Avcıları', 30, '2026-05-11 21:10:00'),
-(7, 'Sessiz Gölgeler', 10, '2026-06-08 23:00:00'),
-(8, 'Ay Işığı', 1, '2026-07-19 16:20:00'),
-(9, 'Taş Kalesi', 25, '2026-08-27 18:40:00'),
-(10, 'Rüzgar Atlıları', 8, '2026-09-30 20:05:00');
+(1, 'Kızıl Kartallar', 10, '2026-02-03 20:30:00'),
+(2, 'Ay Işığı', 1, '2026-07-19 16:20:00'),
+(3, 'Orman Muhafızları', 5, '2026-03-15 17:45:00');
 
 INSERT INTO kategoriler (kategori_id, kategori_adi) VALUES
 (1, 'Silah'),
@@ -38,16 +31,16 @@ INSERT INTO kategoriler (kategori_id, kategori_adi) VALUES
 (10, 'Evcil Hayvan');
 
 INSERT INTO oyuncular (oyuncu_id, kullanici_adi, eposta, sinif_id, lonca_id, seviye, bakiye, durum, kayit_tarihi) VALUES
-(1, 'Encorist', 'encorist@ornek.com', 1, 3, 35, 750.00, 'aktif', '2026-01-12 10:20:00'),
-(2, 'semik3', 'semik3@ornek.com', 2, 2, 28, 1169.00, 'aktif', '2026-01-25 14:05:00'),
-(3, 'Diaval', 'diaval@ornek.com', 3, 5, 22, 391.00, 'aktif', '2026-02-04 09:40:00'),
-(4, 'Den-Z', 'denz@ornek.com', 4, 2, 18, 456.90, 'aktif', '2026-02-18 19:15:00'),
-(5, 'AhmetRV', 'ahmetrv@ornek.com', 5, 7, 15, 185.00, 'aktif', '2026-03-02 21:30:00'),
-(6, 'Xavnetex', 'xavnetex@ornek.com', 6, 8, 30, 640.00, 'aktif', '2026-03-09 23:10:00'),
-(7, 'Ripexss', 'ripexss@ornek.com', 7, 9, 25, 633.00, 'aktif', '2026-04-14 16:50:00'),
-(8, 'KaanNsk', 'kaannsk@ornek.com', 8, 8, 12, 30.00, 'aktif', '2026-05-20 12:00:00'),
-(9, 'Wigodni', 'wigodni@ornek.com', 9, 4, 9, 61.40, 'aktif', '2026-07-03 18:25:00'),
-(10, 'Zulh', 'zulh@ornek.com', 10, 4, 5, 100.00, 'aktif', '2026-09-11 15:35:00');
+(1, 'Encorist', 'encorist@ornek.com', 1, 1, 35, 750.00, 'aktif', '2026-01-12 10:20:00'),
+(2, 'semik3', 'semik3@ornek.com', 2, 1, 28, 1169.00, 'aktif', '2026-01-25 14:05:00'),
+(3, 'Diaval', 'diaval@ornek.com', 3, 2, 22, 391.00, 'aktif', '2026-02-04 09:40:00'),
+(4, 'Den-Z', 'denz@ornek.com', 4, 1, 18, 456.90, 'aktif', '2026-02-18 19:15:00'),
+(5, 'AhmetRV', 'ahmetrv@ornek.com', 5, 3, 15, 185.00, 'aktif', '2026-03-02 21:30:00'),
+(6, 'Xavnetex', 'xavnetex@ornek.com', 6, 2, 30, 640.00, 'aktif', '2026-03-09 23:10:00'),
+(7, 'Ripexss', 'ripexss@ornek.com', 7, 3, 25, 633.00, 'aktif', '2026-04-14 16:50:00'),
+(8, 'KaanNsk', 'kaannsk@ornek.com', 8, 2, 12, 30.00, 'aktif', '2026-05-20 12:00:00'),
+(9, 'Wigodni', 'wigodni@ornek.com', 9, 3, 9, 61.40, 'aktif', '2026-07-03 18:25:00'),
+(10, 'Zulh', 'zulh@ornek.com', 10, 3, 5, 100.00, 'aktif', '2026-09-11 15:35:00');
 
 INSERT INTO esyalar (esya_id, esya_adi, kategori_id, nadirlik, taban_fiyat, gerekli_seviye) VALUES
 (1, 'Çelik Kılıç', 1, 'Yaygın', 50.00, 1),
