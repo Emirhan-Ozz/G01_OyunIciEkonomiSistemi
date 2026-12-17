@@ -16,7 +16,14 @@ INSERT INTO siniflar (sinif_id, sinif_adi) VALUES
 INSERT INTO loncalar (lonca_id, lonca_adi, min_seviye, kurulus_tarihi) VALUES
 (1, 'Kızıl Kartallar', 10, '2026-02-03 20:30:00'),
 (2, 'Ay Işığı', 1, '2026-07-19 16:20:00'),
-(3, 'Orman Muhafızları', 5, '2026-03-15 17:45:00');
+(3, 'Orman Muhafızları', 5, '2026-03-15 17:45:00'),
+(4, 'Kurt Sürüsü', 12, '2026-04-22 19:30:00'),
+(5, 'Kadim Büyücüler', 25, '2026-05-30 21:45:00'),
+(6, 'Gümüş Kalkanlar', 15, '2026-08-08 17:10:00'),
+(7, 'Kara Kuzgunlar', 18, '2026-09-14 22:20:00'),
+(8, 'Şafak Muhafızları', 8, '2026-10-03 18:00:00'),
+(9, 'Ateş Lejyonu', 30, '2026-11-05 20:40:00'),
+(10, 'Yıldız Gezginleri', 3, '2026-11-27 16:15:00');
 
 INSERT INTO kategoriler (kategori_id, kategori_adi) VALUES
 (1, 'Silah'),
