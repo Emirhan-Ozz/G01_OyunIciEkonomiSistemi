@@ -164,3 +164,17 @@ Arayüz veritabanına `db.php` içindeki `oyun_app` kullanıcısıyla bağlanıy
 ![İşlemler](docs/ekran-goruntuleri/islemler.png)
 
 ## 10. Kullanılan yapay zekâ araçları
+
+Hoca yapay zekâ kullanımına izin verdiği için projede **Claude Opus 5.5** (Anthropic) kullandık. Nerede kullandığımızı aşağıya yazdık.
+
+| Nerede | Ne için kullandık |
+|---|---|
+| Planlama | Görevleri ikimiz arasında günlere bölmek ve dersteki konulara göre hangi yapıyı nerede kullanacağımızı çıkarmak için kullandık. |
+| ER diyagramı | Kullanmadık, diyagramı draw.io'da kendimiz çizdik. |
+| SQL | Kullanmadık, SQL kodlarını kendimiz yazdık. |
+| Örnek veriler | Örnek veri üretmesi için yardım aldık. |
+| Arayüz | PHP sayfalarının iskeletini ve tema (CSS) tasarımını hazırlamakta kullandık. |
+| README | Bölümlerin ilk iskeletini oluşturttuk, sonra projede ilerleme kaydettikçe güncelledik. |
+| Git | Projemiz bittikten sonra GitHub repomuzda bir eksik/hata olup olmadığını kontrol ettirdik. |
+
+
