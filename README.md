@@ -66,10 +66,101 @@ Arayüzdeki bütün sayfalar veritabanına sadece bu procedure'ler üzerinden ul
 
 ## 6. Trigger'lar
 
+| Trigger | Ne zaman çalışıyor | Ne yapıyor |
+|---|---|---|
+| `trg_ilan_kontrol` | `pazar_ilanlari` BEFORE INSERT | Satıcının envanterinde ilana konan kadar eşya yoksa `SIGNAL` ile ilanı engeller |
+| `trg_ilan_eklendi` | `pazar_ilanlari` AFTER INSERT | İlana konan miktarı satıcının envanterinden düşer, miktar 0 olursa satırı siler |
+| `trg_ilan_silindi` | `pazar_ilanlari` AFTER DELETE | Silinen ilan hâlâ aktifse eşyayı satıcının envanterine geri ekler |
+| `trg_bakiye_kontrol` | `oyuncular` BEFORE UPDATE | Yeni bakiye 0'ın altına düşüyorsa `SIGNAL` ile "Yetersiz bakiye" hatası verir |
+| `trg_bakiye_log` | `oyuncular` AFTER UPDATE | Bakiye değiştiyse eski ve yeni bakiyeyi `bakiye_log` tablosuna yazar |
+| `trg_islem_komisyon` | `islemler` BEFORE INSERT | Komisyonu toplam tutarın %18'i, satıcıya geçen tutarı %82'si olarak hesaplar |
+
+`SIGNAL` derste görmediğimiz tek komut. Sadece iki trigger'da işlemi durdurup hata mesajı vermek için kullandık.
+
+Satın alma procedure'ü bakiyeyi kendisi de kontrol ediyor, `trg_bakiye_kontrol` ikinci bir güvenlik olarak duruyor. Procedure `islemler` tablosuna komisyonsuz kayıt atıyor, komisyonu `trg_islem_komisyon` dolduruyor.
+
 ## 7. View ve index'ler
+
+**View'lar**
+
+| View | İçeriği |
+|---|---|
+| `v_oyuncu_profil` | Oyuncu bilgileri, sınıf adı ve lonca adıyla birlikte (loncası olmayan oyuncular da görünüyor) |
+| `v_aktif_pazar` | Sadece aktif ilanlar, satıcının kullanıcı adı ve eşya adıyla birlikte |
+
+**Index'ler**
+
+| Index | Tablo ve sütun | Neden |
+|---|---|---|
+| `idx_ilan_durum` | `pazar_ilanlari (durum)` | Pazar sayfası ilanları hep `durum = 'aktif'` diye süzüyor |
+| `idx_islem_tarih` | `islemler (islem_tarihi)` | İşlem geçmişi tarihe göre sıralanıyor |
+
+Index eklemeden önce ve sonra phpMyAdmin'de `EXPLAIN` çalıştırdık.
+
+`EXPLAIN SELECT * FROM pazar_ilanlari WHERE durum = 'aktif';`
+
+| Index'ten önce | Index'ten sonra |
+|---|---|
+| ![](docs/ekran-goruntuleri/explain-ilan-durum-once.png) | ![](docs/ekran-goruntuleri/explain-ilan-durum-sonra.png) |
+
+Önce `type` ALL ve `rows` 10, yani bütün tablo okunuyordu. Index'ten sonra `type` ref, `key` idx_ilan_durum ve `rows` 4 oldu, sadece aktif ilanlar okunuyor.
+
+`EXPLAIN SELECT islem_id, islem_tarihi FROM islemler ORDER BY islem_tarihi DESC;`
+
+| Index'ten önce | Index'ten sonra |
+|---|---|
+| ![](docs/ekran-goruntuleri/explain-islem-tarih-once.png) | ![](docs/ekran-goruntuleri/explain-islem-tarih-sonra.png) |
+
+Önce sıralama için `Using filesort` yapılıyordu. Index'ten sonra `key` idx_islem_tarih ve `Using index` oldu, sıralama index'ten okunuyor.
 
 ## 8. Kurulum
 
+1. MAMP'i (ya da XAMPP'i) açıp Apache ve MySQL'i başlatın.
+2. phpMyAdmin'de daha önce `oyun_ekonomi` veritabanı varsa silin.
+3. phpMyAdmin > İçe aktar ile `database` klasöründeki dosyaları bu sırayla çalıştırın:
+   1. `01_schema.sql` (veritabanı ve tablolar)
+   2. `02_data.sql` (örnek veriler)
+   3. `03_procedures.sql`
+   4. `04_triggers.sql`
+   5. `05_views_indexes.sql`
+   6. `06_users.sql` (arayüzün kullandığı `oyun_app` kullanıcısı)
+4. `app` klasörünü MAMP'in `htdocs` klasörüne kopyalayın.
+5. Tarayıcıda `http://localhost/app/` adresini açın.
+
+Arayüz veritabanına `db.php` içindeki `oyun_app` kullanıcısıyla bağlanıyor. Bu kullanıcının sadece procedure çalıştırma (`EXECUTE`) yetkisi var, sayfalar da sadece `CALL sp_...` kullanıyor.
+
 ## 9. Ekran görüntüleri
+
+**Ana sayfa**
+
+![Ana sayfa](docs/ekran-goruntuleri/ana-sayfa.png)
+
+**Oyuncular:** oyuncu listesi ve yeni oyuncu ekleme formu
+
+![Oyuncular](docs/ekran-goruntuleri/oyuncular.png)
+
+**Eşyalar:** bütün eşyalar ve fiyatı ortalamanın üstünde olanlar
+
+![Eşyalar](docs/ekran-goruntuleri/esyalar.png)
+
+**Envanter:** seçilen oyuncunun eşyaları
+
+![Envanter](docs/ekran-goruntuleri/envanter.png)
+
+**Pazar:** aktif ilanlar ve satın al butonu
+
+![Pazar](docs/ekran-goruntuleri/pazar.png)
+
+**İlan ekle:** yeni ilan, fiyat güncelleme ve ilan silme
+
+![İlan ekle](docs/ekran-goruntuleri/ilan-ekle.png)
+
+**Loncalar:** en az 2 üyesi olan loncaların özeti
+
+![Loncalar](docs/ekran-goruntuleri/loncalar.png)
+
+**İşlemler:** seçilen oyuncunun alım satım geçmişi
+
+![İşlemler](docs/ekran-goruntuleri/islemler.png)
 
 ## 10. Kullanılan yapay zekâ araçları
