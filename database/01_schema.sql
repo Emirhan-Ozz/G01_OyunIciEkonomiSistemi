@@ -1,6 +1,5 @@
 SET NAMES utf8mb4;
 
-DROP DATABASE IF EXISTS oyun_ekonomi;
 CREATE DATABASE oyun_ekonomi CHARACTER SET utf8mb4 COLLATE utf8mb4_turkish_ci;
 USE oyun_ekonomi;
 
