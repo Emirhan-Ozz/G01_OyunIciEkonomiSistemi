@@ -89,4 +89,74 @@ BEGIN
     END IF;
 END $$
 
+CREATE PROCEDURE sp_aktif_ilanlar()
+BEGIN
+    SELECT pazar_ilanlari.ilan_id, oyuncular.kullanici_adi AS satici, esyalar.esya_adi, esyalar.nadirlik,
+           pazar_ilanlari.miktar, pazar_ilanlari.birim_fiyat, pazar_ilanlari.miktar * pazar_ilanlari.birim_fiyat AS toplam_fiyat,
+           pazar_ilanlari.ilan_tarihi
+    FROM pazar_ilanlari
+    INNER JOIN oyuncular ON pazar_ilanlari.satici_id = oyuncular.oyuncu_id
+    INNER JOIN esyalar ON pazar_ilanlari.esya_id = esyalar.esya_id
+    WHERE pazar_ilanlari.durum = 'aktif'
+    ORDER BY pazar_ilanlari.ilan_tarihi DESC;
+END $$
+
+CREATE PROCEDURE sp_lonca_ozet()
+BEGIN
+    SELECT loncalar.lonca_adi, COUNT(oyuncular.oyuncu_id) AS uye_sayisi,
+           ROUND(AVG(oyuncular.seviye), 1) AS ortalama_seviye, SUM(oyuncular.bakiye) AS toplam_bakiye
+    FROM loncalar
+    INNER JOIN oyuncular ON loncalar.lonca_id = oyuncular.lonca_id
+    GROUP BY loncalar.lonca_id, loncalar.lonca_adi
+    HAVING COUNT(oyuncular.oyuncu_id) >= 2
+    ORDER BY uye_sayisi DESC;
+END $$
+
+CREATE PROCEDURE sp_ilan_ekle(IN p_satici_id INT, IN p_esya_id INT, IN p_miktar INT, IN p_fiyat DECIMAL(12,2))
+BEGIN
+    IF p_miktar <= 0 OR p_fiyat <= 0 THEN
+        SELECT 'Miktar ve fiyat 0 dan büyük olmalı' AS mesaj;
+    ELSEIF EXISTS (SELECT * FROM envanter WHERE oyuncu_id = p_satici_id AND esya_id = p_esya_id AND miktar >= p_miktar) THEN
+        INSERT INTO pazar_ilanlari (satici_id, esya_id, miktar, birim_fiyat) VALUES (p_satici_id, p_esya_id, p_miktar, p_fiyat);
+        SELECT 'İlan eklendi' AS mesaj;
+    ELSE
+        SELECT 'Envanterde yeterli eşya yok' AS mesaj;
+    END IF;
+END $$
+
+CREATE PROCEDURE sp_ilan_fiyat_guncelle(IN p_ilan_id INT, IN p_fiyat DECIMAL(12,2))
+BEGIN
+    IF p_fiyat <= 0 THEN
+        SELECT 'Fiyat 0 dan büyük olmalı' AS mesaj;
+    ELSEIF EXISTS (SELECT * FROM pazar_ilanlari WHERE ilan_id = p_ilan_id AND durum = 'aktif') THEN
+        UPDATE pazar_ilanlari SET birim_fiyat = p_fiyat WHERE ilan_id = p_ilan_id;
+        SELECT 'Fiyat güncellendi' AS mesaj;
+    ELSE
+        SELECT 'Aktif ilan bulunamadı' AS mesaj;
+    END IF;
+END $$
+
+CREATE PROCEDURE sp_ilan_sil(IN p_ilan_id INT)
+BEGIN
+    IF EXISTS (SELECT * FROM pazar_ilanlari WHERE ilan_id = p_ilan_id) THEN
+        DELETE FROM pazar_ilanlari WHERE ilan_id = p_ilan_id;
+        SELECT 'İlan silindi' AS mesaj;
+    ELSE
+        SELECT 'İlan bulunamadı' AS mesaj;
+    END IF;
+END $$
+
+CREATE PROCEDURE sp_islem_gecmisi(IN p_oyuncu_id INT)
+BEGIN
+    SELECT islemler.islem_id, IF(islemler.alici_id = p_oyuncu_id, 'Alış', 'Satış') AS islem_turu,
+           esyalar.esya_adi, islemler.miktar, alici.kullanici_adi AS alici, satici.kullanici_adi AS satici,
+           islemler.toplam_tutar, islemler.komisyon, islemler.saticiya_gecen, islemler.islem_tarihi
+    FROM islemler
+    INNER JOIN esyalar ON islemler.esya_id = esyalar.esya_id
+    LEFT JOIN oyuncular AS alici ON islemler.alici_id = alici.oyuncu_id
+    LEFT JOIN oyuncular AS satici ON islemler.satici_id = satici.oyuncu_id
+    WHERE islemler.alici_id = p_oyuncu_id OR islemler.satici_id = p_oyuncu_id
+    ORDER BY islemler.islem_tarihi DESC;
+END $$
+
 DELIMITER ;
