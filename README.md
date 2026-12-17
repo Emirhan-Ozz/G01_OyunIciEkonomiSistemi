@@ -165,7 +165,7 @@ Arayüz veritabanına `db.php` içindeki `oyun_app` kullanıcısıyla bağlanıy
 
 ## 10. Kullanılan yapay zekâ araçları
 
-Hoca yapay zekâ kullanımına belli yerlerde izin verdiği için projede **Claude Opus 5.5** (Anthropic) kullandık. Nerede kullandığımızı aşağıya yazdık.
+Hoca yapay zekâ kullanımına belli yerlerde izin verdiği için projede **Claude Opus 5.5** (Anthropic)'dan destek aldık. Nerede destek aldığımızı aşağıya yazdık.
 
 | Nerede | Ne için kullandık |
 |---|---|
