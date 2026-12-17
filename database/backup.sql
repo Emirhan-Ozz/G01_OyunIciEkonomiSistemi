@@ -249,16 +249,16 @@ CREATE TABLE `oyuncular` (
 LOCK TABLES `oyuncular` WRITE;
 /*!40000 ALTER TABLE `oyuncular` DISABLE KEYS */;
 INSERT INTO `oyuncular` VALUES
-(1,'karakurt','karakurt@ornek.com',1,1,35,750.00,'aktif','2026-01-12 10:20:00'),
-(2,'aysel_buyu','aysel@ornek.com',2,1,28,1169.00,'aktif','2026-01-25 14:05:00'),
-(3,'demirpence','demirpence@ornek.com',9,2,22,391.00,'aktif','2026-02-04 09:40:00'),
-(4,'gokyay','gokyay@ornek.com',3,2,18,456.90,'aktif','2026-02-18 19:15:00'),
-(5,'sifali_el','sifali@ornek.com',4,2,15,185.00,'aktif','2026-03-02 21:30:00'),
-(6,'golgebicak','golgebicak@ornek.com',5,3,30,640.00,'aktif','2026-03-09 23:10:00'),
-(7,'kutsal_kalkan','kutsal@ornek.com',6,3,25,633.00,'aktif','2026-04-14 16:50:00'),
-(8,'yesilyaprak','yesilyaprak@ornek.com',7,4,12,30.00,'aktif','2026-05-20 12:00:00'),
-(9,'kemiksesi','kemiksesi@ornek.com',8,NULL,9,61.40,'aktif','2026-07-03 18:25:00'),
-(10,'sazci_ozan','sazci@ornek.com',10,NULL,5,100.00,'aktif','2026-09-11 15:35:00');
+(1,'Encorist','encorist@ornek.com',1,3,35,750.00,'aktif','2026-01-12 10:20:00'),
+(2,'semik3','semik3@ornek.com',2,2,28,1169.00,'aktif','2026-01-25 14:05:00'),
+(3,'Diaval','diaval@ornek.com',3,5,22,391.00,'aktif','2026-02-04 09:40:00'),
+(4,'Den-Z','denz@ornek.com',4,2,18,456.90,'aktif','2026-02-18 19:15:00'),
+(5,'AhmetRV','ahmetrv@ornek.com',5,7,15,185.00,'aktif','2026-03-02 21:30:00'),
+(6,'Xavnetex','xavnetex@ornek.com',6,8,30,640.00,'aktif','2026-03-09 23:10:00'),
+(7,'Ripexss','ripexss@ornek.com',7,9,25,633.00,'aktif','2026-04-14 16:50:00'),
+(8,'KaanNsk','kaannsk@ornek.com',8,8,12,30.00,'aktif','2026-05-20 12:00:00'),
+(9,'Wigodni','wigodni@ornek.com',9,4,9,61.40,'aktif','2026-07-03 18:25:00'),
+(10,'Zulh','zulh@ornek.com',10,4,5,100.00,'aktif','2026-09-11 15:35:00');
 /*!40000 ALTER TABLE `oyuncular` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!50003 SET @saved_cs_client      = @@character_set_client */ ;

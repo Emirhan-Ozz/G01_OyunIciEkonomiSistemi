@@ -10,7 +10,7 @@ if (isset($_GET["oyuncu_id"])) {
 $oyuncular = prosedur_cagir("CALL sp_oyunculari_listele()");
 ?>
 
-<h2>İşlem Geçmişi</h2>
+<h2>📖 İşlem Geçmişi</h2>
 
 <form method="get">
     Oyuncu seç:<br>

@@ -27,10 +27,10 @@ $esyalar = prosedur_cagir("CALL sp_esyalari_listele()");
 $ilanlar = prosedur_cagir("CALL sp_aktif_ilanlar()");
 ?>
 
-<h2>İlan İşlemleri</h2>
+<h2>📜 İlan İşlemleri</h2>
 
 <?php if ($mesaj != "") { ?>
-    <p class="mesaj"><?php echo htmlspecialchars($mesaj); ?></p>
+    <p class="mesaj <?php echo mesaj_turu($mesaj); ?>"><?php echo htmlspecialchars($mesaj); ?></p>
 <?php } ?>
 
 <form method="post">
